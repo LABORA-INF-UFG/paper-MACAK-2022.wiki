@@ -2,7 +2,7 @@
 
 Sometimes, the gtp5g module failed as show in the figure below. Then, if you get this error:
 
-![troubleshooting gtp5g](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/tshoot-gtp5g.png)
+![troubleshooting gtp5g](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/tshoot-gtp5g.png)
 
 ```bash
 
