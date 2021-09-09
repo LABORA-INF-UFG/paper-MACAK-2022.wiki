@@ -96,7 +96,7 @@ sudo ip netns exec UEns ping -c 1 8.8.8.8
 
 The output of ping test:
 
-![ping test ue to internet](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/main/sample/my5g_wifi_config/figs/ping-ue-internet.png)
+![ping test ue to internet](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/ping-ue-internet.png)
 
 #### Traceroute analysis
 
