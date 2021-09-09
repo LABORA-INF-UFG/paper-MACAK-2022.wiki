@@ -38,7 +38,7 @@ echo $BASHPID
 The resulted expected is like below. 
 In this tutorial, the bash pid is 3065 (in your case, it will be another number)
 
-![bash pid](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/bashpid.png)
+![bash pid](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/bashpid.png)
 
 In this scenario, phy0 corresponds a wlan0 and phy1 to wlan1. At the first terminal, type:
 
@@ -64,7 +64,7 @@ sudo iw phy phy1 set netns 3065 # you must have to change the bash pid (UEns)
 
 At this point, wlan0 interface is in APns namespace and wlan1 at UEns namespace. Note in the figure that wlan0 is isolated.
 
-![second terminal](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/second-terminal.png)
+![second terminal](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/second-terminal.png)
 
 Apply the settings for wlan0:
 
@@ -102,7 +102,7 @@ sudo ip netns exec APns hostapd ~/hostapd.conf -B
 ```
 The expected result is like below:
 
-![hostapd background](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/hostapd-background.png)
+![hostapd background](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/hostapd-background.png)
 
 To create the wpa_supplicant.conf file:
 
@@ -136,7 +136,7 @@ sudo ip netns exec UEns iwconfig
 If success, the output of the command above will be like
 below:
 
-![success y1 interface](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/success-interface-y1.png)
+![success y1 interface](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/success-interface-y1.png)
 
 You can also check the IP address configuration of wlan1 interface.
 
@@ -146,13 +146,13 @@ sudo ip netns exec UEns ip addr show wlan1
 
 The ip add address of the wlan1 interface must be 192.168.1.1/24.
 
-![ip address wlan1](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/ip-address-wlan1.png)
+![ip address wlan1](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/ip-address-wlan1.png)
 
 ### Y2 Interface - Conection between AP and N3IWF
 
 Virtual ethernet is the connection between AP and N3IWF. The ip addressing for the logical interface Y2 and the virtual interfaces are shown in the figure below:
 
-![y2 interface](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/interface-y2.png)
+![y2 interface](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/interface-y2.png)
 
 #### Setting-up environment
 
