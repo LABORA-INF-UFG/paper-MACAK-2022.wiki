@@ -18,7 +18,7 @@ The third interface that pops up is hwsim0 that is a virtual interface for
 debugging purposes, where you could listen to all radio frames on all channels. 
 We won’t need it for this guide.
 
-![iwconfig](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/iwconfig.png)
+![iwconfig](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/master/sample/my5g_wifi_config/figs/iwconfig.png)
 
 We are going to create network namespaces: i) **APns** for interface wlan0 and ii) **UEns** for  interface wlan1.
 
