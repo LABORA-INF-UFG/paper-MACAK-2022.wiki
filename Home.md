@@ -6,7 +6,7 @@
 
 2) [How to use](https://github.com/my5G/my5G-non3GPP-access/wiki/Usage)
 
-3) Use cases:
+3) Use case:
 
     - For running [non3GPP-access](https://github.com/my5G/my5G-non3GPP-access) using an Wi-Fi connection, please check:
 
