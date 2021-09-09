@@ -112,4 +112,4 @@ The table below shows the messages exchanged between UE and 5G core for PDU sess
 |7| UE | N3IWF | IKEv2/ISAKMP | Create Child SA Response {Child SA response}
 |8| N3IWF | AMF | NGAP | PDU Session Resource Setup Response {PDU session response/GTP-U tunnel} | 
 
-Obs: Alternatively, you can [download](https://github.com/my5G/my5G-non3GPP-access/raw/master/sample/my5g_wifi_config/captures/wireshark-all-traffic.pcapng) the pcapng file and identify registration, authentication and authorization procedures and the PDU session establishment.
+Obs: Alternatively, you can [download](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/raw/master/sample/my5g_wifi_config/captures/wireshark-all-traffic.pcapng) the pcapng file and identify registration, authentication and authorization procedures and the PDU session establishment.
