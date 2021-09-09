@@ -4,9 +4,7 @@
 
     * [From source](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Install-from-source)
 
-2) [How to use](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Usage)
-
-3) Use case:
+2) Use case:
 
     - For running untrusted non-3GPP access Wi-Fi use case, please check: 
 
