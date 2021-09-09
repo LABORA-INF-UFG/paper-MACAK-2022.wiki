@@ -10,7 +10,7 @@ A UE accessing the 5GCN through an untrusted IEEE 802.11 network (my5gcore) shal
 
 The registration, authentication and authorization procedures are show in figure below:
 
-![registration](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/registration.png)
+![registration](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/registration.png)
 
 **(1)** UE initiates the IKEv2/ISAKMP initial exchange with the N3IWF for the establishment of an IKE SA. 
 
@@ -81,7 +81,7 @@ After registration procedures, the UE shall support NAS signalling with 5GCN for
 
 The PDU session establishment procedure involves the following steps:
 
-![pdu session](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/pdu-session.png)
+![pdu session](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/pdu-session.png)
 
 **(1)** SMF sends a PFCP Session Establishment Request message to the UPF in order to create the PDR (Packet Detection Rule) and FAR (Forwarding Action Rule).
 
