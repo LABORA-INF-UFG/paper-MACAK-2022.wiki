@@ -2,14 +2,14 @@
 
 1) Installation:
  - my5G-core:
- ```cd ~
- git clone --recursive https://github.com/my5G/my5G-core```
+ cd ~
+ git clone --recursive https://github.com/my5G/my5G-core
 
  - non3GPP-access:
 
- ```git clone https://github.com/my5G/my5G-non3GPP-access.git my5G-core/src/ue
+ git clone https://github.com/my5G/my5G-non3GPP-access.git my5G-core/src/ue
  cd my5G-core
- go build -o bin/ue -x src/ue/ue.go```
+ go build -o bin/ue -x src/ue/ue.go
 
 
 2) For running untrusted non-3GPP access Wi-Fi use case, please check: 
