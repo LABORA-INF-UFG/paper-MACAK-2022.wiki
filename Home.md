@@ -2,20 +2,7 @@
 
 1) Installation:
 
-    - [my5G-core](https://github.com/my5G/my5G-core):
-
-        ```bash 
-        cd ~
-        git clone --recursive https://github.com/my5G/my5G-core
-        ```
-
-   - [non3GPP-access](https://github.com/my5G/my5G-non3GPP-access):
-
-        ```bash 
-        git clone https://github.com/my5G/my5G-non3GPP-access.git my5G-core/src/ue
-        cd my5G-core
-        go build -o bin/ue -x src/ue/ue.go
-       ```
+   - [from source]()
 
 
 2) For running [untrusted non-3GPP access Wi-Fi use case](https://github.com/LABORA-INF-UFG/paper-MCAK-2021), please check: 
