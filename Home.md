@@ -2,7 +2,7 @@
 
 1) Installation:
 
-   - [from source](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Installation-from-source)
+   - [From source](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Installation-from-source)
 
 
 2) For running [untrusted non-3GPP access Wi-Fi use case](https://github.com/LABORA-INF-UFG/paper-MCAK-2021), please check: 
