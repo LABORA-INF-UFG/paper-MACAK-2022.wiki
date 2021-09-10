@@ -1,8 +1,18 @@
 #### Welcome to the untrusted non-3GPP access Wi-Fi use case wiki!
 
-1) Use case:
+1) Installation:
+ - my5G-core:
+ ```cd ~
+ git clone --recursive https://github.com/my5G/my5G-core```
 
-    - For running untrusted non-3GPP access Wi-Fi use case, please check: 
+ - non3GPP-access:
+
+ ```git clone https://github.com/my5G/my5G-non3GPP-access.git my5G-core/src/ue
+ cd my5G-core
+ go build -o bin/ue -x src/ue/ue.go```
+
+
+2) For running untrusted non-3GPP access Wi-Fi use case, please check: 
 
         * [General information](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/General-information)
         * [Expected result](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Expected-result)
