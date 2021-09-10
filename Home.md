@@ -26,5 +26,3 @@
    - [Checking](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Checking)
    - [Cleanning-up environment](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Cleanning-up-environment)
    - [Troubleshooting](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Troubleshooting)
-   - [How to cite](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/How-to-cite)
-
