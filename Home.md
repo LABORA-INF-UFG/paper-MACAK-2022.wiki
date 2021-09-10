@@ -1,4 +1,4 @@
-#### Welcome to the untrusted non-3GPP access Wi-Fi use case wiki!
+#### Welcome to the **untrusted non-3GPP access Wi-Fi use case** wiki!
 
 1) Installation:
     - [my5G-core](https://github.com/my5G/my5G-core):
