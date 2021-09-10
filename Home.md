@@ -1,10 +1,6 @@
 #### Welcome to the untrusted non-3GPP access Wi-Fi use case wiki!
 
-1) Installation: 
-
-    * [From source](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Install-from-source)
-
-2) Use case:
+1) Use case:
 
     - For running untrusted non-3GPP access Wi-Fi use case, please check: 
 
