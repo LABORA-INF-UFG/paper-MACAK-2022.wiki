@@ -1,6 +1,6 @@
 #### Welcome to the [**untrusted non-3GPP access Wi-Fi use case**](https://github.com/LABORA-INF-UFG/paper-MCAK-2021) wiki!
 
-**1 -** Installation:
+**1)** Installation:
     - [my5G-core](https://github.com/my5G/my5G-core):
 
         ```bash 
@@ -17,7 +17,7 @@
        ```
 
 
-**2 -** For running [untrusted non-3GPP access Wi-Fi use case](https://github.com/LABORA-INF-UFG/paper-MCAK-2021), please check: 
+**2)** For running [untrusted non-3GPP access Wi-Fi use case](https://github.com/LABORA-INF-UFG/paper-MCAK-2021), please check: 
 
    - [General information](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/General-information)
    - [Expected result](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Expected-result)
