@@ -47,7 +47,6 @@ In this scenario, phy0 corresponds a wlan0 and phy1 to wlan1. At the first termi
 sudo iw phy phy0 set netns 3065 # you must have to change the bash pid (APns)
 ```
 
-
 In other terminal, type:
 ```bash
 # Run this in a separate shell.
@@ -72,7 +71,8 @@ Apply the settings for wlan0:
 sudo ip netns exec APns ip addr add 192.168.1.10/24 dev wlan0
 ```
 
-To create the dnsmasq.conf file:
+We use 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 a Dynamic Host Configuration Protocol (DHCP) server for automatically assigning IP addresses to UE. To create the dnsmasq.conf file:
+
 ```bash
 sudo killall dnsmasq
 sudo touch ~/dnsmasq.conf && sudo chmod 666 ~/dnsmasq.conf
@@ -94,6 +94,7 @@ sudo touch ~/hostapd.conf && sudo chmod 666 ~/hostapd.conf
 echo -e "interface=wlan0\ndriver=nl80211\nssid=my5gcore\nchannel=0\nhw_mode=b\nwpa=3\nwpa_key_mgmt=WPA-PSK\nwpa_pairwise=TKIP CCMP\nwpa_passphrase=my5gcore\nauth_algs=3\nbeacon_int=100" > ~/hostapd.conf
 ```
 <br>
+
 
 Initializing hostapd.conf to wlan0. At the end of this process, wlan0 will become an access point:
 
