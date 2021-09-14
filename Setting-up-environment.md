@@ -20,50 +20,6 @@ We won’t need it for this guide.
 
 ![iwconfig](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/iwconfig.png)
 
-We are going to create network namespaces: i) **APns** for interface wlan0 and ii) **UEns** for  interface wlan1.
-
-To create a network namespace for UEns and APns:
-
-```bash
-sudo ip netns add APns
-sudo ip netns add UEns
-``` 
-
-In other terminal, type:
-```bash
-# Run this in a separate shell.
-sudo ip netns exec APns bash
-echo $BASHPID
-```
-The resulted expected is like below. 
-In this tutorial, the bash pid is 3065 (in your case, it will be another number)
-
-![bash pid](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/bashpid.png)
-
-In this scenario, phy0 corresponds a wlan0 and phy1 to wlan1. At the first terminal, type:
-
-```bash
-# Run this command with your bash pid instead of 3065
-sudo iw phy phy0 set netns 3065 # you must have to change the bash pid (APns)
-```
-
-In other terminal, type:
-```bash
-# Run this in a separate shell.
-sudo ip netns exec UEns bash
-echo $BASHPID
-```
-
-At the first terminal, type:
-
-```bash
-# Run this command with your bash pid instead of 3065
-sudo iw phy phy1 set netns 3065 # you must have to change the bash pid (UEns)
-```
-
-At this point, wlan0 interface is in APns namespace and wlan1 at UEns namespace. Note in the figure that wlan0 is isolated.
-
-![second terminal](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/second-terminal.png)
 
 Apply the settings for wlan0:
 
@@ -148,6 +104,53 @@ sudo ip netns exec UEns ip addr show wlan1
 The ip add address of the wlan1 interface must be 192.168.1.1/24.
 
 ![ip address wlan1](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/ip-address-wlan1.png)
+
+
+We are going to create network namespaces: i) **APns** for interface wlan0 and ii) **UEns** for  interface wlan1.
+
+To create a network namespace for UEns and APns:
+
+```bash
+sudo ip netns add APns
+sudo ip netns add UEns
+``` 
+
+In other terminal, type:
+```bash
+# Run this in a separate shell.
+sudo ip netns exec APns bash
+echo $BASHPID
+```
+The resulted expected is like below. 
+In this tutorial, the bash pid is 3065 (in your case, it will be another number)
+
+![bash pid](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/bashpid.png)
+
+In this scenario, phy0 corresponds a wlan0 and phy1 to wlan1. At the first terminal, type:
+
+```bash
+# Run this command with your bash pid instead of 3065
+sudo iw phy phy0 set netns 3065 # you must have to change the bash pid (APns)
+```
+
+In other terminal, type:
+```bash
+# Run this in a separate shell.
+sudo ip netns exec UEns bash
+echo $BASHPID
+```
+
+At the first terminal, type:
+
+```bash
+# Run this command with your bash pid instead of 3065
+sudo iw phy phy1 set netns 3065 # you must have to change the bash pid (UEns)
+```
+
+At this point, wlan0 interface is in APns namespace and wlan1 at UEns namespace. Note in the figure that wlan0 is isolated.
+
+![second terminal](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/second-terminal.png)
+
 
 ### Y2 Interface - Conection between AP and N3IWF
 
