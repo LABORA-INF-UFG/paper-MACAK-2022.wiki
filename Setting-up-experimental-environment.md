@@ -156,7 +156,18 @@ Virtual ethernet is the connection between AP and N3IWF. The ip addressing for t
 
 ![y2 interface](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/interface-y2.png)
 
-#### Setting-up environment
+
+#### Setting up virtual ethernet, brigdes and routes to connect all components in ![Proof-of-Concept (PoC) of untrusted non-3GPP access using Wi-Fi network]().
+ 
+```bash
+
+# Setting up the architecture of our PoC:
+
+cd ~/my5G-core/src/ue/sample/my5g_wifi_config/utils/
+./env_manager.sh up $(ip route | grep default | cut -d' ' -f5)
+```
+
+#### Setting-up the 5G core.
 
 ```bash
 # Enable forwarding, stop ufw, install module gtp5g and add rule on iptables 
@@ -190,10 +201,3 @@ go build -o bin/webconsole -x webconsole/server.go
 ~/my5G-core/src/ue/sample/my5g_wifi_config/utils/add_test_ue.sh
 ```
 
-#### Setting namespaces, interfaces and routes 
-```bash
-
-# Setup network interfaces and namespaces
-cd ~/my5G-core/src/ue/sample/my5g_wifi_config/utils/
-./env_manager.sh up $(ip route | grep default | cut -d' ' -f5)
-```
