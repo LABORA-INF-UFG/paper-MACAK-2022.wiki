@@ -87,7 +87,7 @@ Initializing dnsmasq.conf:
 sudo ip netns exec APns dnsmasq -C ~/dnsmasq.conf -D
 ```
 
-To create the hostapd.conf file:
+For enabling a 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚 (virtual) interface to act as an AP we use hostapd tool. To create the hostapd.conf file:
 
 ```bash
 sudo touch ~/hostapd.conf && sudo chmod 666 ~/hostapd.conf
