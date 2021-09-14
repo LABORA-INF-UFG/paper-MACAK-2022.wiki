@@ -157,7 +157,7 @@ Virtual ethernet is the connection between Wi-Fi AP and N3IWF. The ip addressing
 ![y2 interface](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/interface-y2.png)
 
 
-#### Setting up the architecture of our PoC:
+#### Setting up the architecture of our Proof-of-Concept (PoC):
  
 ```bash
 
