@@ -150,9 +150,9 @@ The ip add address of the wlan1 interface must be 192.168.1.1/24.
 
 ![ip address wlan1](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/ip-address-wlan1.png)
 
-### Y2 Interface - Conection between AP and N3IWF
+### Y2 Interface - Conection between Wi-Fi AP and N3IWF
 
-Virtual ethernet is the connection between AP and N3IWF. The ip addressing for the logical interface Y2 and the virtual interfaces are shown in the figure below:
+Virtual ethernet is the connection between Wi-Fi AP and N3IWF. The ip addressing for the Y2 interface and the virtual interfaces are shown in the figure below:
 
 ![y2 interface](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/interface-y2.png)
 
