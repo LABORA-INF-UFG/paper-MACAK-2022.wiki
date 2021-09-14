@@ -1,4 +1,4 @@
-### Y1 Interface - Conection between UE and AP
+### Y1 Interface - Conection between UE and Wi-Fi AP
 
 On your host, install the necessary packages:
 
@@ -20,7 +20,7 @@ We won’t need it for this guide.
 
 ![iwconfig](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/iwconfig.png)
 
-Apply the ip address for AP Wi-Fi (settings for wlan0):
+Apply the ip address for Wi-Fi AP (settings for wlan0):
 
 ```bash
 sudo ip addr add 192.168.1.10/24 dev wlan0
@@ -82,7 +82,7 @@ sudo ip route del -net 0.0.0.0 gw 192.168.1.10 netmask 0.0.0.0 dev wlan1
 ```
 #### Check connection between UE and AP
 
-At this point, the virtual interface wlan1 (ip address 192.168.1.1/24) is connected to wlan0 (ip address 192.168.1.10/24) which acts as a Wi-Fi access point. 
+At this point, the virtual interface wlan1 (ip address 192.168.1.1/24) is connected to wlan0 (ip address 192.168.1.10/24) which acts as a Wi-Fi AP. 
 
 ```bash
 sudo iwconfig
