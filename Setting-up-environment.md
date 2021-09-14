@@ -75,33 +75,12 @@ sudo wpa_supplicant -i wlan1 -c ~/wpa_supplicant.conf -B
 sudo dhclient wlan1
 ```
 
-To remove the default route from UE:
+Remove the default route from UE:
 
 ```bash
 sudo ip route del -net 0.0.0.0 gw 192.168.1.10 netmask 0.0.0.0 dev wlan1
 ```
-#### Check connection between UE and AP
 
-At this point, the virtual interface wlan1 (ip address 192.168.1.1/24) is connected to wlan0 (ip address 192.168.1.10/24) which acts as a Wi-Fi AP. 
-
-```bash
-sudo iwconfig
-```
-
-If success, the output of the command above will be like
-below:
-
-![success y1 interface](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/success-interface-y1.png)
-
-You can also check the IP address configuration of wlan1 interface.
-
-```bash
-sudo ip addr show wlan1
-```
-
-The ip add address of the wlan1 interface, i.e., UE WLAN interface, must be 192.168.1.1/24.
-
-![ip address wlan1](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/ip-address-wlan1.png)
 
 We are going to create network namespaces: i) **APns** for interface wlan0 and ii) **UEns** for  interface wlan1 to isolate components of 5GS and properly mimic a real-word scenario.
 
@@ -148,6 +127,29 @@ sudo iw phy phy1 set netns 3065 # you must have to change the bash pid to corres
 At this point, wlan0 interface is in APns namespace and wlan1 in UEns namespace. Note in the figure that wlan0 is isolated.
 
 ![second terminal](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/second-terminal.png)
+
+#### Check connection between UE and AP
+
+At this point, the virtual interface wlan1 (ip address 192.168.1.1/24) is connected to wlan0 (ip address 192.168.1.10/24) which acts as a Wi-Fi AP. 
+
+```bash
+sudo iwconfig
+```
+
+If success, the output of the command above will be like
+below:
+
+![success y1 interface](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/success-interface-y1.png)
+
+You can also check the IP address configuration of wlan1 interface.
+
+```bash
+sudo ip addr show wlan1
+```
+
+The ip add address of the wlan1 interface, i.e., UE WLAN interface, must be 192.168.1.1/24.
+
+![ip address wlan1](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/ip-address-wlan1.png)
 
 ### Y2 Interface - Conection between AP and N3IWF
 
