@@ -104,7 +104,7 @@ The expected result is like below:
 
 ![hostapd background](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/hostapd-background.png)
 
-To create the wpa_supplicant.conf file:
+We use 𝑤𝑝𝑎_𝑠𝑢𝑝𝑝𝑙𝑖𝑐𝑎𝑛𝑡 to implement key negotiation and IEEE 802.11 authentication and association. To create the wpa_supplicant.conf file:
 
 ```bash
   sudo touch ~/wpa_supplicant.conf && sudo chmod 666 ~/wpa_supplicant.conf
