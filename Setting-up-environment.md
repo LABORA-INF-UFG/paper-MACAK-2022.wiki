@@ -6,7 +6,7 @@ On your host, install the necessary packages:
 sudo apt-get update && sudo apt-get install dnsmasq hostapd wget -y
 ```
 
-To create wlan0 and wlan1 wireless cards with mac80211_hwsim:
+To simulate IEEE 802.11 radios of UE and Wi-Fi AP with mac80211_hwsim:
 
 ```bash
 sudo modprobe mac80211_hwsim radios=2
