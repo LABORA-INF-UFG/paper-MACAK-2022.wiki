@@ -20,14 +20,13 @@ We won’t need it for this guide.
 
 ![iwconfig](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/iwconfig.png)
 
-
-Apply the settings for wlan0:
+Apply the ip address for AP Wi-Fi (settings for wlan0):
 
 ```bash
-sudo ip netns exec APns ip addr add 192.168.1.10/24 dev wlan0
+sudo ip addr add 192.168.1.10/24 dev wlan0
 ```
 
-We use 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 a Dynamic Host Configuration Protocol (DHCP) server for automatically assigning IP addresses to UE. To create the dnsmasq.conf file:
+We use 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 as a Dynamic Host Configuration Protocol (DHCP) server for automatically assigning IP addresses to UE. First, create  dnsmasq.conf file:
 
 ```bash
 sudo killall dnsmasq
@@ -37,10 +36,10 @@ echo -e "interface=wlan0\ndhcp-range=192.168.1.2,192.168.1.254,255.255.255.0,12h
 ```
 <br>
 
-Initializing dnsmasq.conf:
+Initializing the 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 service:
 
 ```bash
-sudo ip netns exec APns dnsmasq -C ~/dnsmasq.conf -D
+sudo dnsmasq -C ~/dnsmasq.conf -D
 ```
 
 For enabling a 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚 (virtual) interface to act as an AP we use hostapd tool. To create the hostapd.conf file:
@@ -51,11 +50,10 @@ echo -e "interface=wlan0\ndriver=nl80211\nssid=my5gcore\nchannel=0\nhw_mode=b\nw
 ```
 <br>
 
-
 Initializing hostapd.conf to wlan0. At the end of this process, wlan0 will become an access point:
 
 ```bash
-sudo ip netns exec APns hostapd ~/hostapd.conf -B
+sudo hostapd ~/hostapd.conf -B
 ```
 The expected result is like below:
 
@@ -73,21 +71,21 @@ Apply the settings for wlan1:
 
 ```bash
 sudo killall wpa_supplicant
-sudo ip netns exec UEns wpa_supplicant -i wlan1 -c ~/wpa_supplicant.conf -B 
-sudo ip netns exec UEns dhclient wlan1
+sudo wpa_supplicant -i wlan1 -c ~/wpa_supplicant.conf -B 
+sudo dhclient wlan1
 ```
 
 To remove the default route from UE:
 
 ```bash
-sudo ip netns exec UEns route del -net 0.0.0.0 gw 192.168.1.10 netmask 0.0.0.0 dev wlan1
+sudo ip route del -net 0.0.0.0 gw 192.168.1.10 netmask 0.0.0.0 dev wlan1
 ```
 #### Check connection between UE and AP
 
 At this point, the virtual interface wlan1 (ip address 192.168.1.1/24) is connected to wlan0 (ip address 192.168.1.10/24) which acts as a Wi-Fi access point. 
 
 ```bash
-sudo ip netns exec UEns iwconfig
+sudo iwconfig
 ```
 
 If success, the output of the command above will be like
@@ -98,24 +96,24 @@ below:
 You can also check the IP address configuration of wlan1 interface.
 
 ```bash
-sudo ip netns exec UEns ip addr show wlan1
+sudo ip addr show wlan1
 ```
 
-The ip add address of the wlan1 interface must be 192.168.1.1/24.
+The ip add address of the wlan1 interface, i.e., UE WLAN interface, must be 192.168.1.1/24.
 
 ![ip address wlan1](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/ip-address-wlan1.png)
 
+We are going to create network namespaces: i) **APns** for interface wlan0 and ii) **UEns** for  interface wlan1 to isolate components of 5GS and properly mimic a real-word scenario.
 
-We are going to create network namespaces: i) **APns** for interface wlan0 and ii) **UEns** for  interface wlan1.
-
-To create a network namespace for UEns and APns:
+To create the network namespaces:
 
 ```bash
 sudo ip netns add APns
 sudo ip netns add UEns
+sudo ip netns add UPFns
 ``` 
 
-In other terminal, type:
+To isolate wlan0 (phy0) in APns, type in other terminal:
 ```bash
 # Run this in a separate shell.
 sudo ip netns exec APns bash
@@ -130,7 +128,7 @@ In this scenario, phy0 corresponds a wlan0 and phy1 to wlan1. At the first termi
 
 ```bash
 # Run this command with your bash pid instead of 3065
-sudo iw phy phy0 set netns 3065 # you must have to change the bash pid (APns)
+sudo iw phy phy0 set netns 3065 # you must have to change the bash pid to corresponding number in APns.
 ```
 
 In other terminal, type:
@@ -140,17 +138,16 @@ sudo ip netns exec UEns bash
 echo $BASHPID
 ```
 
-At the first terminal, type:
+At the first terminal again, type:
 
 ```bash
 # Run this command with your bash pid instead of 3065
-sudo iw phy phy1 set netns 3065 # you must have to change the bash pid (UEns)
+sudo iw phy phy1 set netns 3065 # you must have to change the bash pid to corresponding number in UEns.
 ```
 
-At this point, wlan0 interface is in APns namespace and wlan1 at UEns namespace. Note in the figure that wlan0 is isolated.
+At this point, wlan0 interface is in APns namespace and wlan1 in UEns namespace. Note in the figure that wlan0 is isolated.
 
 ![second terminal](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/second-terminal.png)
-
 
 ### Y2 Interface - Conection between AP and N3IWF
 
