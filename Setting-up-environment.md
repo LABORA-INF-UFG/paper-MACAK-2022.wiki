@@ -6,7 +6,7 @@ On your host, install the necessary packages:
 sudo apt-get update && sudo apt-get install dnsmasq hostapd wget -y
 ```
 
-To simulate IEEE 802.11 radios of UE and Wi-Fi AP with *𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚*:
+To simulate IEEE 802.11 radios of UE and Wi-Fi AP with 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚:
 
 ```bash
 sudo modprobe mac80211_hwsim radios=2
