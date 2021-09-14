@@ -31,7 +31,7 @@ We use 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 as a Dynamic Host Configuration Protocol (DH
 ```bash
 sudo killall dnsmasq
 sudo touch ~/dnsmasq.conf && sudo chmod 666 ~/dnsmasq.conf
-echo -e "interface=wlan0\ndhcp-range=192.168.1.2,192.168.1.254,255.255.255.0,12h\nserver=8.8.8.8\nlog-queries\nlog-dhcp\nlisten-address=127.0.0.1\ndhcp-host=02:00:00:00:01:00,192.168.1.1" > ~/dnsmasq.conf
+echo -e "interface=wlan0\ndhcp-range=192.168.1.2,192.168.1.254,255.255.255.0,12h\nserver=8.8.8.8\nlog-queries\nlog-dhcp\nlisten-address=127.0.0.1#5300\ndhcp-host=02:00:00:00:01:00,192.168.1.1" > ~/dnsmasq.conf
 
 ```
 <br>
