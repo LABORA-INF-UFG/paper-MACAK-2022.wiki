@@ -10,7 +10,7 @@
    - [General information](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/General-information).
    - [Setting-up experimental environment](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Setting-up-environment).
    - [Running experiment](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Running-the-experiment).
-   - [Discussion](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Discussion).
+   - [Perfomance evaluation](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Discussion).
    - [Checking](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Checking).
    - [Cleanning-up environment](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Cleanning-up-environment).
    - [Troubleshooting](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/wiki/Troubleshooting).
