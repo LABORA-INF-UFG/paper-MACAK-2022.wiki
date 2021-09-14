@@ -1,4 +1,4 @@
-### Y1 Interface - Conection between UE and AP
+### Y1 Interface - Conection between UE and Wi-Fi AP (Access Point)
 
 On your host, install the necessary packages:
 
@@ -6,7 +6,7 @@ On your host, install the necessary packages:
 sudo apt-get update && sudo apt-get install dnsmasq hostapd wget -y
 ```
 
-To create wlan0 and wlan1 wireless cards with mac80211_hwsim:
+To simulate IEEE 802.11 radios of UE and Wi-Fi AP, wlan0 and wlan1, using 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚:
 
 ```bash
 sudo modprobe mac80211_hwsim radios=2
@@ -16,20 +16,21 @@ defaults to two devices. After successfully loading the kernel module, wlan0 and
 are showing up, as shown in figure below (execute iwconfig). 
 The third interface that pops up is hwsim0 that is a virtual interface for 
 debugging purposes, where you could listen to all radio frames on all channels. 
-We won’t need it for this guide.
+We do not need it for this tutorial.
 
 ![iwconfig](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/iwconfig.png)
 
-We are going to create network namespaces: i) **APns** for interface wlan0 and ii) **UEns** for  interface wlan1.
+We are going to create network namespaces: i) **APns** for interface wlan0, ii) **UEns** for  interface wlan1, and (iii) **UPFns** for UPF. The (iv) **default** namespace used is already exists in Linux.
 
-To create a network namespace for UEns and APns:
+To create network namespaces for UE, Wi-Fi AP, and UPF:
 
 ```bash
 sudo ip netns add APns
 sudo ip netns add UEns
-``` 
+sudo ip netns add UPFns
 
-In other terminal, type:
+``` 
+To isolate IEEE 802.11 radio of Wi-Fi AP, e.g., wlan0, type in other terminal:
 ```bash
 # Run this in a separate shell.
 sudo ip netns exec APns bash
@@ -44,11 +45,11 @@ In this scenario, phy0 corresponds a wlan0 and phy1 to wlan1. At the first termi
 
 ```bash
 # Run this command with your bash pid instead of 3065
-sudo iw phy phy0 set netns 3065 # you must have to change the bash pid (APns)
+sudo iw phy phy0 set netns 3065 # you must have to change the bash pid to APns corresponding.
 ```
 
+To isolate IEEE 802.11 radio of UE, e.g., wlan1, type again in another terminal:
 
-In other terminal, type:
 ```bash
 # Run this in a separate shell.
 sudo ip netns exec UEns bash
@@ -59,20 +60,21 @@ At the first terminal, type:
 
 ```bash
 # Run this command with your bash pid instead of 3065
-sudo iw phy phy1 set netns 3065 # you must have to change the bash pid (UEns)
+sudo iw phy phy1 set netns 3065 # you must have to change the bash pid to UEns corresponding.
 ```
 
-At this point, wlan0 interface is in APns namespace and wlan1 at UEns namespace. Note in the figure that wlan0 is isolated.
+At this point, wlan0 interface is isolated in APns namespace and wlan1 in UEns namespace. Note in figure that wlan0 is the single network interface in APns:
 
 ![second terminal](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/second-terminal.png)
 
-Apply the settings for wlan0:
+To apply ip address for Wi-Fi AP wireless interface:
 
 ```bash
 sudo ip netns exec APns ip addr add 192.168.1.10/24 dev wlan0
 ```
 
-To create the dnsmasq.conf file:
+D𝑛𝑠𝑚𝑎𝑠𝑞 tool is used as a Dynamic Host Configuration Protocol (DHCP) server for automatically assigning IP addresses to UE. First, create dnsmasq.conf file:
+
 ```bash
 sudo killall dnsmasq
 sudo touch ~/dnsmasq.conf && sudo chmod 666 ~/dnsmasq.conf
@@ -81,13 +83,13 @@ echo -e "interface=wlan0\ndhcp-range=192.168.1.2,192.168.1.254,255.255.255.0,12h
 ```
 <br>
 
-Initializing dnsmasq.conf:
+Initializing 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 service:
 
 ```bash
 sudo ip netns exec APns dnsmasq -C ~/dnsmasq.conf -D
 ```
 
-To create the hostapd.conf file:
+We use h𝑜𝑠𝑡𝑎𝑝𝑑 tool for enabling a 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚 (virtual) interface to act as an Wi-Fi AP. First, create hostapd.conf file:
 
 ```bash
 sudo touch ~/hostapd.conf && sudo chmod 666 ~/hostapd.conf
@@ -95,7 +97,7 @@ echo -e "interface=wlan0\ndriver=nl80211\nssid=my5gcore\nchannel=0\nhw_mode=b\nw
 ```
 <br>
 
-Initializing hostapd.conf to wlan0. At the end of this process, wlan0 will become an access point:
+Initializing h𝑜𝑠𝑡𝑎𝑝𝑑 service. At the end of this process, wlan0 will become an Wi-Fi AP:
 
 ```bash
 sudo ip netns exec APns hostapd ~/hostapd.conf -B
@@ -104,7 +106,7 @@ The expected result is like below:
 
 ![hostapd background](https://github.com/my5G/my5G-non3GPP-access/blob/master/sample/my5g_wifi_config/figs/hostapd-background.png)
 
-To create the wpa_supplicant.conf file:
+The 𝑤𝑝𝑎_𝑠𝑢𝑝𝑝𝑙𝑖𝑐𝑎𝑛𝑡 is used to implement key negotiation and IEEE 802.11 authentication and association between UE and Wi-Fi AP. First, create wpa_supplicant.conf file:
 
 ```bash
   sudo touch ~/wpa_supplicant.conf && sudo chmod 666 ~/wpa_supplicant.conf
@@ -112,7 +114,7 @@ To create the wpa_supplicant.conf file:
 ```
 <br>
 
-Apply the settings for wlan1:
+Initializing 𝑤𝑝𝑎_𝑠𝑢𝑝𝑝𝑙𝑖𝑐𝑎𝑛𝑡 service for UE:
 
 ```bash
 sudo killall wpa_supplicant
@@ -120,7 +122,7 @@ sudo ip netns exec UEns wpa_supplicant -i wlan1 -c ~/wpa_supplicant.conf -B
 sudo ip netns exec UEns dhclient wlan1
 ```
 
-To remove the default route from UE:
+Remove the default route from UE:
 
 ```bash
 sudo ip netns exec UEns route del -net 0.0.0.0 gw 192.168.1.10 netmask 0.0.0.0 dev wlan1
