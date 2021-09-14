@@ -1,4 +1,4 @@
-### Y1 Interface - Conection between UE and Wi-Fi AP
+### Y1 Interface - Conection between UE and Wi-Fi AP (Acess Point)
 
 On your host, install the necessary packages:
 
@@ -36,13 +36,13 @@ echo -e "interface=wlan0\ndhcp-range=192.168.1.2,192.168.1.254,255.255.255.0,12h
 ```
 <br>
 
-Initializing the 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 service:
+Initializing 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 service:
 
 ```bash
 sudo dnsmasq -C ~/dnsmasq.conf -D
 ```
 
-For enabling a 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚 (virtual) interface to act as an AP we use hostapd tool. To create the hostapd.conf file:
+For enabling a 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚 (virtual) interface to act as an AP we use h𝑜𝑠𝑡𝑎𝑝𝑑 tool. To create the hostapd.conf file:
 
 ```bash
 sudo touch ~/hostapd.conf && sudo chmod 666 ~/hostapd.conf
@@ -50,7 +50,7 @@ echo -e "interface=wlan0\ndriver=nl80211\nssid=my5gcore\nchannel=0\nhw_mode=b\nw
 ```
 <br>
 
-Initializing hostapd.conf to wlan0. At the end of this process, wlan0 will become an access point:
+Initializing h𝑜𝑠𝑡𝑎𝑝𝑑 service. At the end of this process, wlan0 will become an AP:
 
 ```bash
 sudo hostapd ~/hostapd.conf -B
