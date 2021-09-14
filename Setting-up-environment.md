@@ -42,7 +42,7 @@ Initializing 𝑑𝑛𝑠𝑚𝑎𝑠𝑞 service:
 sudo dnsmasq -C ~/dnsmasq.conf -D
 ```
 
-For enabling a 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚 (virtual) interface to act as an AP we use h𝑜𝑠𝑡𝑎𝑝𝑑 tool. To create the hostapd.conf file:
+For enabling a 𝑚𝑎𝑐80211_h𝑤𝑠𝑖𝑚 (virtual) interface to act as an AP we use h𝑜𝑠𝑡𝑎𝑝𝑑 tool. First, create hostapd.conf file:
 
 ```bash
 sudo touch ~/hostapd.conf && sudo chmod 666 ~/hostapd.conf
