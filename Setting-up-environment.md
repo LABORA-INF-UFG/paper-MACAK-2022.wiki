@@ -188,7 +188,7 @@ go build -o bin/webconsole -x webconsole/server.go
 ~/my5G-core/src/ue/sample/my5g_wifi_config/utils/add_test_ue.sh
 ```
 
-#### Setting namespaces, interfaces and routes 
+#### Setting namespaces, bridges, interfaces and routes 
 ```bash
 
 # Setup network interfaces and namespaces
