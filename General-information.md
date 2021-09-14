@@ -1,9 +1,3 @@
-### **Description**
-
-Non-3GPP access Wi-Fi use case aims to demonstrate the untrusted non3GPP-access to the my5G-core using a Wi-Fi network as illustrated by the following image.
-
-![General architecture](https://github.com/LABORA-INF-UFG/paper-MCAK-2021/blob/main/sample/my5g_wifi_config/figs/general-architecture.png)
-
 ### **Recommended environment**
 
 Non-3GPP access Wi-Fi use case has been tested against the following environment:
