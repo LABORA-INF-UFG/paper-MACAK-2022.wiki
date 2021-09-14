@@ -167,7 +167,7 @@ cd ~/my5G-core/src/ue/sample/my5g_wifi_config/utils/
 ./env_manager.sh up $(ip route | grep default | cut -d' ' -f5)
 ```
 
-#### Setting up the 5G core.
+#### Setting up the 5G core:
 
 ```bash
 # Enable forwarding, stop ufw, install module gtp5g and add rule on iptables 
