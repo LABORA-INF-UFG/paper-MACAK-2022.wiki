@@ -193,8 +193,11 @@ sudo sed -i 's/HttpIPv4Address: .*/HttpIPv4Address: 192.168.1.1/' config/uecfg.c
 # Remove database due to previews tests
 mongo free5gc --eval "db.dropDatabase()"
 
+# Compile webconsole
+go build -o bin/webconsole -x webconsole/server.go 
+
 # Run webconsole
-go build -o bin/webconsole -x webconsole/server.go && ./bin/webconsole &
+./bin/webconsole &
 
 # Add the UE that will be used in the test
 ~/my5G-core/src/ue/sample/my5g_wifi_config/utils/add_test_ue.sh
